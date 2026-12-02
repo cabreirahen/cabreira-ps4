@@ -1,0 +1,72 @@
+<!doctype html>
+<html class="landing" lang="pt-BR" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cabreira Store · Desbloqueio PS4</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Every run starts from here. The referrer guard in jb.js arms the chain
+         only when it was reached from this page, so that a browser restoring
+         its last session cannot re-run it unattended. -->
+    <div id="brand">
+      <img src="cabreira_logo.png" alt="" width="36" height="36" />
+      <b>Cabreira Store</b>
+      <span class="wa">Suporte (48) 98822-3759</span>
+    </div>
+
+    <div class="shell">
+      <img class="meme" src="meme.png" alt="" />
+
+      <main class="panel">
+        <p class="lede" id="fwstatus">Verificando a versão do seu PS4...</p>
+
+        <ul class="fwlist" aria-label="Versões suportadas">
+          <li>12.00</li><li>12.02</li><li>12.50</li><li>12.52</li>
+          <li>13.00</li><li>13.02</li><li>13.04</li><li>13.50</li><li>13.52</li>
+          <li>14.00</li><li>14.02</li>
+        </ul>
+
+        <form class="pick" id="pick">
+          <label class="opt">
+            <input type="radio" name="payload" value="hen" />
+            <span>ps4-hen</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="payload" value="goldhen" checked />
+            <span>GoldHEN</span>
+          </label>
+
+          <label class="opt opt-auto">
+            <input type="checkbox" id="auto" checked />
+            <span>autostart</span>
+          </label>
+
+          <button class="btn" type="submit">start</button>
+          <p class="count" id="count"></p>
+          <p class="count" id="cache" aria-live="polite"></p>
+        </form>
+      </main>
+    </div>
+
+    <p class="byline">
+      afterglow por <a href="https://github.com/well0nez/afterglow-web">well0nez/m0zz</a>
+      · licença AGPL-3.0 · exploit de raw13g incluído
+    </p>
+    <script>
+      (function () {
+        var SUPPORTED = ["12.00","12.02","12.50","12.52","13.00","13.02","13.04","13.50","13.52","14.00","14.02"];
+        var el = document.getElementById("fwstatus");
+        var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+        if (!m) { el.textContent = "Abra este link no navegador do PS4"; return; }
+        var minor = parseInt(m[2], 16).toString(16);
+        if (minor.length < 2) minor = "0" + minor;
+        var key = m[1] + "." + minor;
+        el.innerHTML = "Seu console: <b>" + key + "</b> " +
+          (SUPPORTED.indexOf(key) >= 0 ? "· compatível" : "· não suportado");
+      })();
+    </script>
+    <script src="launch.js"></script>
+  </body>
+</html>
